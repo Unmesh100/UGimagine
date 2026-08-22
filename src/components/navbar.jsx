@@ -47,7 +47,7 @@ const Navbar = () => {
       {isOpen && (
         <div className="absolute left-0 mt-2 w-56 z-50 rounded-md shadow-lg bg-sheesh ring-1 ring-black ring-opacity-5">
           <div className="py-1" role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
-            <a href="/" className="block px-4 py-2 text-sm text-white hover:bg-gray-700" role="menuitem">All tools</a>
+            <Link href="/" className="block px-4 py-2 text-sm text-white hover:bg-gray-700" role="menuitem">All tools</Link>
             <a href="/meta" className="block px-4 py-2 text-sm text-white hover:bg-gray-700" role="menuitem">Exif Tool</a>
             <a href="/t2i" className="block px-4 py-2 text-sm text-white hover:bg-gray-700" role="menuitem">Image Generation</a>
             <a href="/ocr" className="block px-4 py-2 text-sm text-white hover:bg-gray-700" role="menuitem">OCR Tool</a>

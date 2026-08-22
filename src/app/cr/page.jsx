@@ -10,25 +10,6 @@ const AspectRatioCanvas = () => {
   const [customHeight, setCustomHeight] = useState(300);
   const canvasRef = useRef(null);
 
-  useEffect(() => {
-    if (image) {
-      drawImage();
-    }
-  }, [image, aspectRatio, customWidth, customHeight]);
-
-  const handleImageUpload = (e) => {
-    const file = e.target.files[0];
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const img = new Image();
-      img.onload = () => {
-        setImage(img);
-      };
-      img.src = event.target.result;
-    };
-    reader.readAsDataURL(file);
-  };
-
   const drawImage = () => {
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
@@ -55,6 +36,25 @@ const AspectRatioCanvas = () => {
     canvas.width = width;
     canvas.height = height;
     ctx.drawImage(image, 0, 0, image.width, image.height, 0, 0, width, height);
+  };
+
+  useEffect(() => {
+    if (image) {
+      drawImage();
+    }
+  }, [image, aspectRatio, customWidth, customHeight]);
+
+  const handleImageUpload = (e) => {
+    const file = e.target.files[0];
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onload = () => {
+        setImage(img);
+      };
+      img.src = event.target.result;
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleDownload = () => {
