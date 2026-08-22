@@ -20,7 +20,7 @@ export default function ImageUploader() {
       const response = await fetch("https://api.imgur.com/3/image/", {
         method: "POST",
         headers: {
-          Authorization: "Client-ID 6db47bd7029562d",
+          Authorization: `Client-ID ${process.env.NEXT_PUBLIC_IMGUR_CLIENT_ID}`,
         },
         body: formData,
       });
@@ -37,7 +37,7 @@ export default function ImageUploader() {
   useEffect(() => {
     const fetchAlbum = async () => {
       const myHeaders = new Headers();
-      myHeaders.append("Authorization", "Client-ID 6db47bd7029562d");
+      myHeaders.append("Authorization", `Client-ID ${process.env.NEXT_PUBLIC_IMGUR_CLIENT_ID}`);
       try {
         const response = await fetch("https://api.imgur.com/3/album/ryQCmre", {
           method: "GET",
