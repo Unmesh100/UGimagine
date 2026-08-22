@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import QRCode from "qrcode.react";
+import { QRCodeCanvas } from "qrcode.react";
 import Navbar from "../../components/navbar";
 
 export default function ImageUploader() {
@@ -81,7 +81,7 @@ export default function ImageUploader() {
           <div className="mt-8 p-6 border-2 border-sheesh rounded-lg bg-sheesh shadow-xl">
             <h3 className="text-xl font-serif mb-4 text-white">QR Code for Image URL:</h3>
             <div className="flex justify-center">
-              <QRCode value={imgUrl} size={256} />
+              <QRCodeCanvas value={imgUrl} size={256} />
             </div>
           </div>
         )}

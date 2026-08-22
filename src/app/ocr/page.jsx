@@ -12,11 +12,9 @@ const OCR = () => {
 
         setIsProcessing(true);
 
-        const worker = await createWorker();
+        const worker = await createWorker('eng');
         
         try {
-            await worker.loadLanguage('eng');
-            await worker.initialize('eng');
             const { data: { text } } = await worker.recognize(file);
             setOcrResult(text);
         } catch (error) {
