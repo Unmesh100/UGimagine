@@ -6,6 +6,13 @@ import Navbar from '../../components/navbar';
 const ImageDropZone = ({ onImageUpload }) => {
   const [preview, setPreview] = useState(null);
 
+  const handleFile = (file) => {
+    if (file) {
+      onImageUpload(file);
+      setPreview(URL.createObjectURL(file));
+    }
+  };
+
   const onDrop = useCallback(acceptedFiles => {
     handleFile(acceptedFiles[0]);
   }, []);
@@ -15,13 +22,6 @@ const ImageDropZone = ({ onImageUpload }) => {
     accept: 'image/*',
     multiple: false
   });
-
-  const handleFile = (file) => {
-    if (file) {
-      onImageUpload(file);
-      setPreview(URL.createObjectURL(file));
-    }
-  };
 
   const handlePaste = useCallback((event) => {
     const items = event.clipboardData.items;
